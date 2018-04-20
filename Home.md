@@ -8,19 +8,42 @@
     git tag -a v1.0.x -m 'itero version 1.0.x'
     git push origin v1.0.x
     ```
-* Update meta.yaml for bioconda (in itero branch of `~/git/bionconda-recipes`).  Specifically, change:
+* Navigate over to `bioconda-recipes`. Make a branch of master named `itero`. 
 
-     ```
+    ```bash
+    cd ~/git/bioconda-recipes
+    git br itero
+    git co itero
+    ```
+
+* Update meta.yaml (in itero branch).  Specifically, updated the `sha256` value for the tarball and:
+
+     ```bash
      {% set version = "1.0.0" %}
      ```
 
-* And also change the sha256 value to the new tarball
 * Run CircleCI tests locally
 
     ```
-    cd ~/git/bionconda-recipes
     circleci build
     ```
+
 * If test pass, commit changes to the itero branch
-* Push itero branch to origin
-* Make pull request
+
+    ```
+    git add .
+    git commit -m 'Update itero to v1.0.x'
+    ```
+
+* Push itero branch to origin:itero
+
+    ```
+    git push origin itero
+    ```
+* Wait for remote tests to pass on CircleCI
+* Create a pull request for the updated branch
+* Delete the local branch
+
+    ```
+    git branch -D itero
+    ```
